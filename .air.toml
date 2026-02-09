@@ -1,0 +1,15 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/server ./cmd/server"
+  bin = "./tmp/server -conf configs/config.yaml"
+  include_ext = ["go", "yaml"]
+  exclude_dir = ["tmp", "bin", "docker", "third_party"]
+  delay = 1000
+
+[log]
+  time = false
+
+[misc]
+  clean_on_exit = true

@@ -1,0 +1,8 @@
+bin/
+tmp/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.md
+docker-compose*.yaml
