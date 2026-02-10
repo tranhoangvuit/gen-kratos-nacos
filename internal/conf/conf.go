@@ -12,10 +12,10 @@ type Config struct {
 }
 
 type ServerConfig struct {
-	GRPC GRPCConfig `yaml:"grpc"`
+	HTTP HTTPConfig `yaml:"http"`
 }
 
-type GRPCConfig struct {
+type HTTPConfig struct {
 	Addr string `yaml:"addr"`
 }
 

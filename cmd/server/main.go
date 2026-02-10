@@ -32,11 +32,11 @@ func main() {
 	}
 
 	greeterSvc := service.NewGreeterService()
-	grpcSrv := server.NewGRPCServer(cfg, greeterSvc)
+	httpSrv := server.NewHTTPServer(cfg, greeterSvc)
 
 	app := kratos.New(
 		kratos.Name(cfg.Nacos.ServiceName),
-		kratos.Server(grpcSrv),
+		kratos.Server(httpSrv),
 		kratos.Registrar(reg),
 	)
 

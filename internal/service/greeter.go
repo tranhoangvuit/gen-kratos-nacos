@@ -7,9 +7,7 @@ import (
 	v1 "github.com/tranhoangvuit/gen-kratos-nacos/api/greeter/v1"
 )
 
-type GreeterService struct {
-	v1.UnimplementedGreeterServer
-}
+type GreeterService struct{}
 
 func NewGreeterService() *GreeterService {
 	return &GreeterService{}

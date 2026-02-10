@@ -2,10 +2,16 @@ syntax = "proto3";
 
 package greeter.v1;
 
+import "google/api/annotations.proto";
+
 option go_package = "github.com/tranhoangvuit/gen-kratos-nacos/api/greeter/v1;v1";
 
 service Greeter {
-  rpc SayHello (HelloRequest) returns (HelloReply);
+  rpc SayHello (HelloRequest) returns (HelloReply) {
+    option (google.api.http) = {
+      get: "/hello/{name}"
+    };
+  }
 }
 
 message HelloRequest {

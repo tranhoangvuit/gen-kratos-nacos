@@ -1,6 +1,6 @@
 server:
-  grpc:
-    addr: 0.0.0.0:9000
+  http:
+    addr: 0.0.0.0:8000
 
 nacos:
   addr: 127.0.0.1

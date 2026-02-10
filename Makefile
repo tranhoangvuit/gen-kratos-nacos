@@ -3,13 +3,14 @@
 # Install protoc plugins
 init:
 	go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-	go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+	go install github.com/go-kratos/kratos/cmd/protoc-gen-go-http/v2@latest
 
 # Generate protobuf code
 proto:
 	protoc --proto_path=./api \
+		--proto_path=./third_party \
 		--go_out=paths=source_relative:./api \
-		--go-grpc_out=paths=source_relative:./api \
+		--go-http_out=paths=source_relative:./api \
 		greeter/v1/greeter.proto
 
 # Build the binary
