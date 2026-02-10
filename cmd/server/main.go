@@ -4,11 +4,14 @@ import (
 	"flag"
 	"log"
 
-	"github.com/go-kratos/kratos/v2"
+	"dubbo.apache.org/dubbo-go/v3"
+	"dubbo.apache.org/dubbo-go/v3/protocol"
+	"dubbo.apache.org/dubbo-go/v3/registry"
 
+	_ "dubbo.apache.org/dubbo-go/v3/imports"
+
+	v1 "github.com/tranhoangvuit/gen-kratos-nacos/api/greeter/v1"
 	"github.com/tranhoangvuit/gen-kratos-nacos/internal/conf"
-	"github.com/tranhoangvuit/gen-kratos-nacos/internal/registry"
-	"github.com/tranhoangvuit/gen-kratos-nacos/internal/server"
 	"github.com/tranhoangvuit/gen-kratos-nacos/internal/service"
 )
 
@@ -26,21 +29,33 @@ func main() {
 		log.Fatalf("failed to load config: %v", err)
 	}
 
-	reg, err := registry.NewRegistry(cfg)
+	ins, err := dubbo.NewInstance(
+		dubbo.WithName(cfg.Dubbo.Name),
+		dubbo.WithRegistry(
+			registry.WithNacos(),
+			registry.WithAddress(cfg.Dubbo.Registry.Address),
+			registry.WithNamespace(cfg.Dubbo.Registry.Namespace),
+		),
+		dubbo.WithProtocol(
+			protocol.WithTriple(),
+			protocol.WithPort(cfg.Dubbo.Protocol.Port),
+		),
+	)
 	if err != nil {
-		log.Fatalf("failed to create registry: %v", err)
+		log.Fatalf("failed to create dubbo instance: %v", err)
+	}
+
+	srv, err := ins.NewServer()
+	if err != nil {
+		log.Fatalf("failed to create server: %v", err)
 	}
 
 	greeterSvc := service.NewGreeterService()
-	grpcSrv := server.NewGRPCServer(cfg, greeterSvc)
+	if err := v1.RegisterGreeterHandler(srv, greeterSvc); err != nil {
+		log.Fatalf("failed to register greeter handler: %v", err)
+	}
 
-	app := kratos.New(
-		kratos.Name(cfg.Nacos.ServiceName),
-		kratos.Server(grpcSrv),
-		kratos.Registrar(reg),
-	)
-
-	if err := app.Run(); err != nil {
-		log.Fatalf("failed to run app: %v", err)
+	if err := srv.Serve(); err != nil {
+		log.Fatalf("failed to serve: %v", err)
 	}
 }

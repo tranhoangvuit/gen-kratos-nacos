@@ -1,5 +1,5 @@
 services:
-  kratos:
+  dubbo:
     build:
       context: .
       dockerfile: docker/Dockerfile.dev

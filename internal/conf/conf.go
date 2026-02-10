@@ -1,29 +1,29 @@
 package conf
 
 import (
+	"fmt"
 	"os"
 
 	"gopkg.in/yaml.v3"
 )
 
 type Config struct {
-	Server ServerConfig `yaml:"server"`
-	Nacos  NacosConfig  `yaml:"nacos"`
+	Dubbo DubboConfig `yaml:"dubbo"`
 }
 
-type ServerConfig struct {
-	GRPC GRPCConfig `yaml:"grpc"`
+type DubboConfig struct {
+	Name     string         `yaml:"name"`
+	Protocol ProtocolConfig `yaml:"protocol"`
+	Registry RegistryConfig `yaml:"registry"`
 }
 
-type GRPCConfig struct {
-	Addr string `yaml:"addr"`
+type ProtocolConfig struct {
+	Port int `yaml:"port"`
 }
 
-type NacosConfig struct {
-	Addr        string `yaml:"addr"`
-	Port        uint64 `yaml:"port"`
-	Namespace   string `yaml:"namespace"`
-	ServiceName string `yaml:"service_name"`
+type RegistryConfig struct {
+	Address   string `yaml:"address"`
+	Namespace string `yaml:"namespace"`
 }
 
 func Load(path string) (*Config, error) {
@@ -39,7 +39,7 @@ func Load(path string) (*Config, error) {
 
 	// Allow env var override for Nacos address (Docker vs local)
 	if addr := os.Getenv("NACOS_ADDR"); addr != "" {
-		cfg.Nacos.Addr = addr
+		cfg.Dubbo.Registry.Address = fmt.Sprintf("%s:8848", addr)
 	}
 
 	return &cfg, nil

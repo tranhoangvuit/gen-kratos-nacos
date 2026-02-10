@@ -15,14 +15,14 @@ services:
       retries: 10
       start_period: 30s
 
-  kratos:
+  dubbo:
     build:
       context: .
       dockerfile: docker/Dockerfile.prod
     environment:
       - NACOS_ADDR=nacos
     ports:
-      - "9000:9000"
+      - "20000:20000"
     depends_on:
       nacos:
         condition: service_healthy

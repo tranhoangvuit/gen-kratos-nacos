@@ -3,13 +3,13 @@
 # Install protoc plugins
 init:
 	go install google.golang.org/protobuf/cmd/protoc-gen-go@latest
-	go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
+	go install github.com/dubbogo/protoc-gen-go-triple/v3@v3.0.3
 
 # Generate protobuf code
 proto:
 	protoc --proto_path=./api \
 		--go_out=paths=source_relative:./api \
-		--go-grpc_out=paths=source_relative:./api \
+		--go-triple_out=paths=source_relative:./api \
 		greeter/v1/greeter.proto
 
 # Build the binary
